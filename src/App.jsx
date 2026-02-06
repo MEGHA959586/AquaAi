@@ -1,15 +1,16 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Signup from "./pages/Signup";
-import Login from "./pages/Login";
+import React, { useState } from "react";
+import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
+import { UserRole } from "./types";
+import { useAuth } from "./context/AuthContext";
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/signup" />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/login" element={<Login />} />
-      </Routes>
-    </BrowserRouter>
-  );
+  const { user } = useAuth();
+  const [selectedRole, setSelectedRole] = useState(UserRole.CONSUMER);
+
+  if (!user) {
+    return <Auth selectedRole={selectedRole} setSelectedRole={setSelectedRole} />;
+  }
+
+  return <Dashboard userRole={selectedRole} />;
 }
